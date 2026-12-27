@@ -89,8 +89,8 @@ export default function useMessageForm() {
     error,
     hint: describe({ status, pressed, length, error, left }),
     canWriteAnother: status === 'sent' && left > 0,
-    isReady: !error && status !== 'sending',
-    hasFailed: status in PROBLEMS,
+    isReady: !error, // the Send button is pink, also while sending
+    sendLabel: status === 'sending' ? 'Sending' : status in PROBLEMS ? 'Retry' : 'Send',
     submit,
 
     // Back to an empty form after a message was sent. Keeps the text in every other case.

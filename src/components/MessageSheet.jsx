@@ -6,6 +6,7 @@ import { Alert, Bubble, Close, Star } from './Icons';
 // Phone: a button that opens the form in a sheet from the bottom of the screen
 function MessageSheet({ form, onToggle }) {
   const { status, hint, length, error, field } = form;
+  const isSending = status === 'sending';
   const sheetRef = useRef(null);
   const pressStartedOutside = useRef(false);
 
@@ -69,7 +70,7 @@ function MessageSheet({ form, onToggle }) {
               </div>
             </>
           ) : (
-            <form onSubmit={form.submit} noValidate>
+            <form data-status={status} onSubmit={form.submit} noValidate>
               <div className="sheet__top">
                 <h2 id="sheet-title">
                   Send me an
@@ -95,23 +96,29 @@ function MessageSheet({ form, onToggle }) {
 
               <div className="meter" {...form.meter} />
               <div className="hint">
-                <p id="message-hint" role="status" data-bad={hint.bad ? '' : undefined}>
+                <p
+                  id="message-hint"
+                  role="status"
+                  className={isSending ? 'sr-only' : undefined} // the button already says so
+                  data-bad={hint.bad ? '' : undefined}
+                >
                   {hint.bad && <Alert />}
                   {hint.text}
                 </p>
-                <span data-bad={error === 'long' ? '' : undefined}>
-                  {length}/{MAX_LENGTH}
-                </span>
+                {!isSending && (
+                  <span data-bad={error === 'long' ? '' : undefined}>
+                    {length}/{MAX_LENGTH}
+                  </span>
+                )}
               </div>
 
               <div className="actions">
                 <button
                   type="submit"
                   className={form.isReady ? 'button button--ready' : 'button'}
-                  aria-disabled={status === 'sending' ? 'true' : undefined}
+                  aria-disabled={isSending ? 'true' : undefined}
                 >
-                  {status === 'sending' && <Star className="spin" />}
-                  {status === 'sending' ? 'Sending' : form.hasFailed ? 'Try again' : 'Send'}
+                  {form.sendLabel}
                 </button>
               </div>
             </form>

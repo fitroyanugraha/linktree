@@ -3,6 +3,7 @@ import { MAX_LENGTH } from '../lib/messageRules';
 import { Alert, Bubble, SmallStar } from './Icons';
 
 const PLACEHOLDER = 'Send me an anonymous message';
+const PROMISE = 'I see the text and the time, never your name.';
 
 // Laptop: one more line under the links, to write on. It grows while someone types.
 function MessageLine({ form }) {
@@ -11,7 +12,8 @@ function MessageLine({ form }) {
   const [isAnother, setIsAnother] = useState(false);
   const isSent = status === 'sent';
   const isSending = status === 'sending';
-  const isUntouched = status === 'idle' && length === 0 && !hint.bad;
+  const isDone = isSent || status === 'limit';
+  const isWriting = !isDone && !isSending && (length > 0 || hint.bad);
 
   // The text box is gone now, so move the keyboard focus to what replaced it
   useEffect(() => {
@@ -22,12 +24,12 @@ function MessageLine({ form }) {
     <form
       className="composer"
       data-status={status}
-      data-ready={form.isReady || isSending ? '' : undefined}
+      data-ready={form.isReady ? '' : undefined}
       onSubmit={form.submit}
       noValidate
       aria-label="Anonymous message"
     >
-      {isSent || status === 'limit' ? (
+      {isDone ? (
         <div className="composer__row">
           <SmallStar className={isSent ? 'link__icon composer__star' : 'link__icon'} />
           <p className="composer__done" ref={doneRef} tabIndex="-1">
@@ -59,7 +61,7 @@ function MessageLine({ form }) {
               autoFocus={isAnother}
               aria-label="Anonymous message"
               aria-invalid={hint.bad ? 'true' : undefined}
-              aria-describedby="message-hint"
+              aria-describedby="message-hint message-count"
             />
           </div>
           <button
@@ -67,7 +69,7 @@ function MessageLine({ form }) {
             className="composer__button composer__send"
             aria-disabled={isSending ? 'true' : undefined}
           >
-            {isSending ? 'Sending' : form.hasFailed ? 'Retry' : 'Send'}
+            {form.sendLabel}
           </button>
         </div>
       )}
@@ -75,18 +77,14 @@ function MessageLine({ form }) {
       <div className="meter" {...form.meter} data-bad={hint.bad ? '' : undefined} />
 
       <div className="hint">
-        <p
-          id="message-hint"
-          role="status"
-          className={isSending ? 'sr-only' : undefined} // the button already says so
-          data-bad={hint.bad ? '' : undefined}
-        >
+        <p id="message-hint" role="status" data-bad={hint.bad ? '' : undefined}>
           {hint.bad && <Alert />}
-          {isUntouched ? 'I see the text and the time, never your name.' : hint.text}
+          {isSending && <span className="sr-only">{hint.text}. </span>}
+          {hint.bad || isDone ? hint.text : PROMISE}
         </p>
-        {(status === 'idle' || form.hasFailed) && !isUntouched && (
-          <span data-bad={error === 'long' ? '' : undefined}>
-            {length}/{MAX_LENGTH}
+        {isWriting && (
+          <span id="message-count" data-bad={error === 'long' ? '' : undefined}>
+            {error === 'short' && !hint.bad ? hint.text : `${length}/${MAX_LENGTH}`}
           </span>
         )}
       </div>
