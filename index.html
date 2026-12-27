@@ -2,73 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https://sheetdb.io; base-uri 'self'; form-action 'self';" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
     <!-- Primary Meta Tags -->
     <title>Piter's LinkTree</title>
-    <meta name="title" content="Piter's LinkTree | Fitroya Nugraha - Social Media Links" />
     <meta name="description" content="Connect with Fitroya Nugraha on Instagram, TikTok, LinkedIn and more. Send anonymous messages and explore my digital portfolio." />
-    <meta name="keywords" content="Fitroya Nugraha, Piter, LinkTree, Social Media, Portfolio, Instagram, TikTok, LinkedIn, Contact" />
     <meta name="author" content="Fitroya Nugraha" />
     <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
     <link rel="canonical" href="https://piter-linktree.vercel.app/" />
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Link preview: WhatsApp, Facebook, LinkedIn, Discord -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://piter-linktree.vercel.app/" />
+    <meta property="og:site_name" content="Piter's LinkTree" />
     <meta property="og:title" content="Piter's LinkTree | Fitroya Nugraha" />
     <meta property="og:description" content="Connect with Fitroya Nugraha on Instagram, TikTok, LinkedIn and more. Send anonymous messages and explore my digital portfolio." />
-    <meta property="og:image" content="https://piter-linktree.vercel.app/favicon/star.svg" />
-    <meta property="og:site_name" content="Piter's LinkTree" />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://piter-linktree.vercel.app/" />
-    <meta property="twitter:title" content="Piter's LinkTree | Fitroya Nugraha" />
-    <meta property="twitter:description" content="Connect with Fitroya Nugraha on Instagram, TikTok, LinkedIn and more. Send anonymous messages and explore my digital portfolio." />
-    <meta property="twitter:image" content="https://piter-linktree.vercel.app/favicon/star.svg" />
-    
+    <meta property="og:image" content="https://piter-linktree.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fitroya Nugraha, video editor, graphic designer, and frontend developer" />
+
+    <!-- Link preview: X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Piter's LinkTree | Fitroya Nugraha" />
+    <meta name="twitter:description" content="Connect with Fitroya Nugraha on Instagram, TikTok, LinkedIn and more. Send anonymous messages and explore my digital portfolio." />
+    <meta name="twitter:image" content="https://piter-linktree.vercel.app/og-image.jpg" />
+
     <!-- PWA & Icons -->
-    <meta name="theme-color" content="#1f1f1f" />
+    <meta name="theme-color" content="#141313" />
     <link rel="icon" type="image/svg+xml" href="/favicon/star.svg" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
-    <link rel="apple-touch-icon" href="/favicon/star.svg" />
-    
-    <!-- External Resources -->
-    <link rel="stylesheet" 
-          href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" 
-          crossorigin="anonymous" />
-    
-    <!-- Structured Data (JSON-LD) -->
+
+    <!-- The photo and the font are visible right away, so fetch them before the script runs -->
+    <link rel="preload" as="image" type="image/webp" href="/src/assets/photo-profile.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2" crossorigin />
+
+    <!-- Structured Data (JSON-LD). Keep sameAs in step with src/data/navLinks.js -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Fitroya Nugraha",
-      "alternateName": "Piter",
-      "url": "https://piter-linktree.vercel.app/",
-      "image": "https://piter-linktree.vercel.app/favicon/star.svg",
-      "sameAs": [
-        "https://www.instagram.com/fitroyanugraha",
-        "https://www.tiktok.com/@fitroyanugraha",
-        "https://www.linkedin.com/in/fitroyanugraha"
-      ],
-      "jobTitle": "Video Editor, Graphic Designer, Frontend Developer",
-      "description": "Personal linktree connecting to social media profiles and portfolio"
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fitroya Nugraha",
+        "alternateName": "Piter",
+        "url": "https://piter-linktree.vercel.app/",
+        "image": "https://piter-linktree.vercel.app/og-image.jpg",
+        "sameAs": [
+          "https://www.instagram.com/fitroyanugraha/",
+          "https://www.tiktok.com/@swadikap.kopikap",
+          "https://www.linkedin.com/in/fitroya-nugraha",
+          "https://fitroyanugraha.vercel.app/"
+        ],
+        "jobTitle": "Video Editor, Graphic Designer, Frontend Developer"
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" 
-            crossorigin="anonymous"></script>
   </body>
 </html>

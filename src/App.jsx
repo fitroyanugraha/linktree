@@ -1,27 +1,13 @@
-import React, { useState } from 'react';
+import ContactForm from './components/ContactForm';
 import Header from './components/Header';
 import NavButtons from './components/NavButtons';
-import ContactForm from './components/ContactForm';
-import './style.css';
 
-// Main App component
 function App() {
-  // State for showing form or success message
-  const [showForm, setShowForm] = useState(true);
-
-  // Handle message sent callback
-  const handleMessageSent = () => {
-    setShowForm(false);
-    document.body.classList.remove('scroll');
-  };
-
   return (
-    <main>
+    <main className="page">
       <Header />
       <NavButtons />
-      {/* Conditionally render form or message */}
-      {showForm && <ContactForm onMessageSent={handleMessageSent} />}
-      <span id="message-sent" className="message-sent" style={{display: !showForm ? 'block' : 'none'}}>Your anonymous message has been sent.</span>
+      <ContactForm />
     </main>
   );
 }

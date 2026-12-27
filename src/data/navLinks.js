@@ -1,73 +1,38 @@
-// Check if device is Android
-const isAndroid = () => /android/i.test(navigator.userAgent || navigator.vendor || window.opera);
+import { Instagram, LinkedIn, SmallStar, TikTok } from '../components/Icons';
 
-// Check if device is iOS
-const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-// Open app intent URL with fallback
-function openIntentURL(intentURL, fallbackURL) {
-  const iframe = document.createElement('iframe');
-  iframe.style.display = 'none';
-  iframe.src = intentURL;
-  document.body.appendChild(iframe);
-  setTimeout(() => {
-    window.location.href = fallbackURL;
-    document.body.removeChild(iframe);
-  }, 1000);
-}
-
-// Navigation links data
+// The links on the page, in order. To add one, copy a block and change it.
+// `appUrl` is optional: it opens the app from inside other iOS apps (see lib/openInApp.js).
 const navLinks = [
   {
     id: 'instagram',
     label: 'Instagram',
-    iconClass: 'bx bxl-instagram',
-    redirectFunction: () => {
-      if (isAndroid()) {
-        openIntentURL(
-          'intent://instagram.com/fitroyanugraha/#Intent;package=com.instagram.android;scheme=https;end',
-          'https://instagram.com/fitroyanugraha/'
-        );
-      } else if (isIOS()) {
-        window.location.href = 'instagram://user?username=fitroyanugraha';
-      } else {
-        window.location.href = 'https://instagram.com/fitroyanugraha/';
-      }
-    }
+    note: '@fitroyanugraha',
+    icon: Instagram,
+    href: 'https://www.instagram.com/fitroyanugraha/',
+    appUrl: 'instagram://user?username=fitroyanugraha',
   },
   {
     id: 'tiktok',
-    label: 'Tiktok',
-    iconClass: 'bx bxl-tiktok',
-    redirectFunction: () => {
-      if (isAndroid()) {
-        openIntentURL(
-          'intent://www.tiktok.com/@swadikap.kopikap/#Intent;package=com.ss.android.ugc.tiktok;scheme=https;end',
-          'https://www.tiktok.com/@swadikap.kopikap/'
-        );
-      } else if (isIOS()) {
-        window.location.href = 'tiktok://user/@swadikap.kopikap';
-      } else {
-        window.location.href = 'https://www.tiktok.com/@swadikap.kopikap/';
-      }
-    }
+    label: 'TikTok',
+    note: '@swadikap.kopikap',
+    icon: TikTok,
+    href: 'https://www.tiktok.com/@swadikap.kopikap',
+    appUrl: 'tiktok://user/@swadikap.kopikap',
   },
   {
     id: 'linkedin',
-    label: 'Linkedin',
-    iconClass: 'bx bxl-linkedin',
-    redirectFunction: () => {
-      window.location.href = 'https://www.linkedin.com/in/fitroya-nugraha';
-    }
+    label: 'LinkedIn',
+    note: 'Fitroya Nugraha',
+    icon: LinkedIn,
+    href: 'https://www.linkedin.com/in/fitroya-nugraha',
   },
   {
     id: 'portfolio',
-    label: 'Portofolio Web',
-    iconClass: 'bx bx-news',
-    redirectFunction: () => {
-      window.location.href = 'https://fitroyanugraha.vercel.app/';
-    }
-  }
+    label: 'Portfolio',
+    note: 'See my projects',
+    icon: SmallStar,
+    href: 'https://fitroyanugraha.vercel.app/',
+  },
 ];
 
 export default navLinks;

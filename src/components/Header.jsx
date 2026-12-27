@@ -1,17 +1,32 @@
-import React from 'react';
-import headerImage from '../assets/Photo-Profile.jpeg';
+import photo from '../assets/photo-profile.webp';
+import { Star } from './Icons';
 
-// Header component displays profile image and name
+// Photo, name and what Piter does
 function Header() {
-  // User's name
-  const name = "Fitroya Nugraha";
   return (
-    <header>
-      {/* Profile image */}
-      <img src={headerImage} alt="Profile picture" />
-      {/* User's name */}
-      <h1>{name}</h1>
-    </header>
+    <>
+      <div className="photo">
+        <img
+          src={photo}
+          alt="Fitroya Nugraha in a black suit, drinking from a coupe glass"
+          width="665"
+          height="1182"
+          fetchPriority="high"
+        />
+        <Star className="photo__star" />
+      </div>
+      <header className="intro">
+        <h1>
+          Fitroya
+          <br />
+          Nugraha
+        </h1>
+        <p>
+          Video editor, graphic designer, <br />
+          and frontend developer
+        </p>
+      </header>
+    </>
   );
 }
 
