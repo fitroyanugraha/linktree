@@ -4,8 +4,7 @@ import { Instagram, LinkedIn, SmallStar, TikTok } from '../components/Icons';
 export const EMAIL = 'fitroyanugrahasaleh@gmail.com';
 
 // The links on the page, in order. To add one, copy a block and change it.
-// `note` shows up on a laptop when the cursor is on the link.
-// `appUrl` is optional: it opens the app from inside other iOS apps (see lib/openInApp.js).
+// `note` is the small text on the right.
 const navLinks = [
   {
     id: 'tiktok',
@@ -13,7 +12,6 @@ const navLinks = [
     note: '@swadikap.kopikap',
     icon: TikTok,
     href: 'https://www.tiktok.com/@swadikap.kopikap',
-    appUrl: 'tiktok://user/@swadikap.kopikap',
   },
   {
     id: 'instagram',
@@ -21,7 +19,6 @@ const navLinks = [
     note: '@fitroyanugraha',
     icon: Instagram,
     href: 'https://www.instagram.com/fitroyanugraha/',
-    appUrl: 'instagram://user?username=fitroyanugraha',
   },
   {
     id: 'linkedin',
@@ -33,7 +30,7 @@ const navLinks = [
   {
     id: 'portfolio',
     label: 'Portfolio',
-    note: 'fitroyanugraha.vercel.app',
+    note: 'See my projects',
     icon: SmallStar,
     href: 'https://fitroyanugraha.vercel.app/',
   },

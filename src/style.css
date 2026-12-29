@@ -305,9 +305,10 @@ button {
   letter-spacing: -0.02em;
 }
 
-/* Only on a laptop, when the cursor is on the link */
 .link__note {
-  display: none;
+  margin-left: auto;
+  color: var(--note);
+  font-size: var(--small);
 }
 
 /* ---------- Message sheet ---------- */
@@ -823,29 +824,19 @@ button {
   }
 
   .link > * {
-    transition: opacity 0.2s;
+    transition:
+      opacity 0.2s,
+      color 0.2s;
   }
 
-  .link__note {
-    display: block;
-    margin-left: auto;
-    color: #c9c6c6;
-    font-size: var(--small);
-    opacity: 0;
-  }
-
-  .link:focus-visible .link__note {
-    opacity: 1;
-  }
-
-  /* The link under the cursor stands out, and shows where it leads */
+  /* The link under the cursor stands out */
   @media (hover: hover) {
-    .links:has(.link:hover) .link:not(:hover) > :not(.link__note) {
+    .links:has(.link:hover) .link:not(:hover) > * {
       opacity: 0.4;
     }
 
     .link:hover .link__note {
-      opacity: 1;
+      color: inherit;
     }
   }
 }

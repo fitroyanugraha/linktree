@@ -6,7 +6,7 @@ Live at https://piter-linktree.vercel.app
 
 ## Features
 
-- **Links** to TikTok, Instagram, LinkedIn and the portfolio. Plain `https` links, so on a phone they open the app when it is installed. Inside other iOS apps (a link in a TikTok or Instagram bio), the page tries the app first and falls back to the website. On a laptop, the link under the cursor shows the name of the account.
+- **Links** to TikTok, Instagram, LinkedIn and the portfolio, with the name of each account. Plain `https` links on purpose: on a phone they open the app when it is installed, and in the browser inside another app (a link in an Instagram or TikTok bio) they open the website. Links that try the app first (`tiktok://`) left a blank page there.
 - **Email me!** for brands and clients. It opens an email and copies the address at the same time, because an email app doesn't open everywhere. The browser inside TikTok refuses it, so there the address is only copied.
 - **Anonymous messages** from 20 to 115 characters, two per visitor per day.
 - **Inbox** at [/messages](https://piter-linktree.vercel.app/messages), behind a password: newest first, new messages stand out, and a deleted message can be brought back.
@@ -61,7 +61,6 @@ linktree/
 │   │   ├── messageRules.js   # Length limits and clean-up, shared with api/message.js
 │   │   ├── sendMessage.js    # Sends a message to /api/message
 │   │   ├── dailyLimit.js     # Messages left today, kept in the browser
-│   │   ├── openInApp.js      # Opens the app from inside other iOS apps
 │   │   ├── copyText.js       # Copies text, also in browsers inside apps
 │   │   ├── useMessageForm.js # Validation, sending and the text of every state
 │   │   ├── useMediaQuery.js  # Follows the size of the window

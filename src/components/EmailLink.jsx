@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { EMAIL } from '../data/navLinks';
 import { copyText } from '../lib/copyText';
-import { isInsideTikTok } from '../lib/openInApp';
+
+// The browser inside TikTok refuses links that open an email app
+const INSIDE_TIKTOK = /musical_ly|trill_|BytedanceWebview|TikTok/i;
 
 // Opens an email to Piter. The address is copied as well, because an email app
 // doesn't open everywhere: not on every laptop, and never from inside TikTok.
@@ -12,7 +14,7 @@ function EmailLink() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const press = async (event) => {
-    const canOnlyCopy = isInsideTikTok();
+    const canOnlyCopy = INSIDE_TIKTOK.test(navigator.userAgent);
     if (canOnlyCopy) event.preventDefault();
 
     clearTimeout(timer.current);
