@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // These run in Node.js, not in the browser
-    files: ['api/**/*.js', '*.config.js'],
+    files: ['api/**/*.js', 'server/**/*.js', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
 ])

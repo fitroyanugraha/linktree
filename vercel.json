@@ -1,4 +1,8 @@
 {
+  "cleanUrls": true,
+  "regions": [
+    "sin1"
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -26,6 +30,15 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/message",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

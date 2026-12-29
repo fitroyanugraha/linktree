@@ -1,11 +1,8 @@
 import { useState } from 'react';
-import useMediaQuery from '../lib/useMediaQuery';
+import useMediaQuery, { TWO_COLUMNS } from '../lib/useMediaQuery';
 import useMessageForm from '../lib/useMessageForm';
 import MessageLine from './MessageLine';
 import MessageSheet from './MessageSheet';
-
-// Same query as the two-column layout in style.css
-const TWO_COLUMNS = '(min-width: 900px), (min-width: 560px) and (orientation: landscape)';
 
 // The anonymous message form: on the page itself when there is room, in a sheet on a phone
 function ContactForm() {

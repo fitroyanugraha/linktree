@@ -3,7 +3,7 @@
 export const MIN_LENGTH = 20;
 export const MAX_LENGTH = 115;
 
-// Invisible characters that can hide or reverse text in the spreadsheet
+// Invisible characters that can hide or reverse text in the inbox
 const INVISIBLE = /[\u200B\u2060\uFEFF\u202A-\u202E\u2066-\u2069]/g;
 
 // Plain text in, plain text out: "&" and "<3" stay exactly as typed

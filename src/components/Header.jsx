@@ -1,20 +1,10 @@
-import photo from '../assets/photo-profile.webp';
-import { Star } from './Icons';
+import Photo from './Photo';
 
 // Photo, name and what Piter does
 function Header() {
   return (
     <>
-      <div className="photo">
-        <img
-          src={photo}
-          alt="Fitroya Nugraha in a black suit, drinking from a coupe glass"
-          width="665"
-          height="1182"
-          fetchPriority="high"
-        />
-        <Star className="photo__star" />
-      </div>
+      <Photo />
       <header className="intro">
         <h1>
           Fitroya
