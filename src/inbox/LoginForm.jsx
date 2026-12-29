@@ -49,7 +49,6 @@ function LoginForm({ onLogin }) {
     <form
       className="composer login"
       data-status={isBusy ? 'sending' : undefined}
-      data-ready={password ? '' : undefined}
       onSubmit={submit}
       noValidate
       aria-label="Log in"
@@ -101,7 +100,7 @@ function LoginForm({ onLogin }) {
         <Eye isCrossed={isShown} />
       </button>
 
-      <div className="meter" data-bad={error ? '' : undefined} />
+      <div className="track" data-bad={error ? '' : undefined} />
       <div className="hint">
         <p id="login-hint" role="status" data-bad={error ? '' : undefined}>
           {error && <Alert />}
@@ -109,7 +108,11 @@ function LoginForm({ onLogin }) {
         </p>
       </div>
 
-      <button type="submit" className="login__button" aria-disabled={isBusy ? 'true' : undefined}>
+      <button
+        type="submit"
+        className={password ? 'button button--ready login__button' : 'button login__button'}
+        aria-disabled={isBusy ? 'true' : undefined}
+      >
         Log in
       </button>
     </form>

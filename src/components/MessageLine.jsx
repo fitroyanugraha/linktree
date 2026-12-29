@@ -24,7 +24,6 @@ function MessageLine({ form }) {
     <form
       className="composer"
       data-status={status}
-      data-ready={form.isReady ? '' : undefined}
       onSubmit={form.submit}
       noValidate
       aria-label="Anonymous message"
@@ -38,7 +37,7 @@ function MessageLine({ form }) {
           {form.canWriteAnother && (
             <button
               type="button"
-              className="composer__button"
+              className="button"
               onClick={() => {
                 setIsAnother(true); // the new text box gets the focus
                 form.startOver();
@@ -66,7 +65,7 @@ function MessageLine({ form }) {
           </div>
           <button
             type="submit"
-            className="composer__button composer__send"
+            className={form.isReady ? 'button button--ready composer__send' : 'button composer__send'}
             aria-disabled={isSending ? 'true' : undefined}
           >
             {form.sendLabel}
@@ -74,7 +73,7 @@ function MessageLine({ form }) {
         </div>
       )}
 
-      <div className="meter" {...form.meter} data-bad={hint.bad ? '' : undefined} />
+      <div className="track" data-bad={hint.bad ? '' : undefined} />
 
       <div className="hint">
         <p id="message-hint" role="status" data-bad={hint.bad ? '' : undefined}>

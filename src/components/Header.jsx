@@ -1,6 +1,7 @@
+import EmailLink from './EmailLink';
 import Photo from './Photo';
 
-// Photo, name and what Piter does
+// Photo, name, what Piter does and how to reach him
 function Header() {
   return (
     <>
@@ -12,8 +13,11 @@ function Header() {
           Nugraha
         </h1>
         <p>
-          Video editor, graphic designer, <br />
-          and frontend developer
+          Video editor, frontend developer,{' '}
+          <span className="intro__last">
+            and TikTok affiliate creator
+            <EmailLink />
+          </span>
         </p>
       </header>
     </>

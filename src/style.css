@@ -13,6 +13,7 @@
   --pink: #ff00de;
   --red: #b8141b;
   --line: #3b3939;
+  --raised: #262424; /* just above the background */
   --note: #a9a6a6; /* small text on dark */
   --grey: #565353; /* small text on light */
   --focus: #f5f5f5; /* keyboard focus, dark in the message sheet */
@@ -23,6 +24,8 @@
   --label: 20px;
   --title: clamp(26px, 7.7vw, 30px);
   --name: clamp(48px, 14.9vw, 58px);
+
+  --row: clamp(48px, 5.6vh, 58px); /* one line to write on, and the buttons next to it */
 
   color-scheme: dark;
 }
@@ -60,6 +63,12 @@ body {
   font-family: 'Manrope Variable', system-ui, sans-serif;
 }
 
+a,
+button {
+  -webkit-tap-highlight-color: transparent; /* every link and button has its own answer to a press */
+  touch-action: manipulation;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -82,8 +91,10 @@ button {
 
 .page {
   /* The photo takes the height the rest doesn't need, so everything fits one screen */
-  --rest: 374px;
+  --rest: calc(353px + env(safe-area-inset-bottom));
   --overlap: 148px;
+  --least: 280px;
+  --crop: 12%;
   --icon: 22px;
   --gap: 14px; /* between an icon and its label */
 
@@ -97,8 +108,8 @@ button {
 .photo {
   position: relative;
   flex: none;
-  height: clamp(280px, calc(100vh - var(--rest)), 620px);
-  height: clamp(280px, calc(100svh - var(--rest)), 620px);
+  height: clamp(var(--least), calc(100vh - var(--rest)), 620px);
+  height: clamp(var(--least), calc(100svh - var(--rest)), 620px);
   margin: 0 -24px calc(-1 * var(--overlap));
 }
 
@@ -107,7 +118,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% var(--crop, 22%);
 }
 
 .photo::after {
@@ -146,23 +157,139 @@ button {
 .intro p {
   margin-top: 14px;
   color: #c9c6c6;
-  font-size: var(--body);
+  font-size: min(var(--body), 4.6vw); /* two lines, also on the smallest phones */
   line-height: 1.4;
+}
+
+/* The last line, with the email link at the other end */
+.intro__last {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  height: 44px; /* easy to hit, without making the line of text any taller */
+  margin: calc(0.7em - 22px) 0;
+  color: #f5f5f5;
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+  transition: opacity 0.2s;
+}
+
+.email:active {
+  opacity: 0.5;
+  transition-duration: 0s;
+}
+
+@media (hover: hover) {
+  .email:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* "Email copied" is an answer, not a link */
+.email[data-answer] {
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  --fill: #2b2929;
+  --fill-hover: #3b3939;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  border-radius: 29px;
+  background: var(--fill);
+  color: #fff;
+  font-size: var(--label); /* large and bold, so white on the pink stays easy to read */
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.button--ready {
+  --fill: var(--pink);
+  --fill-hover: #e000c3;
+}
+
+/* On the light message sheet */
+.button--ink {
+  --fill: var(--ink);
+  --fill-hover: #2b2929;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--fill-hover);
+  }
+}
+
+/* Gives way at once, and comes back slowly */
+.button:active {
+  transform: scale(0.97);
+  transition-duration: 0s;
+}
+
+.button[aria-disabled] {
+  background: var(--fill);
+  transform: none;
+  cursor: default;
+}
+
+/* Opens the message sheet. It looks like a text box, because that is what is behind it. */
+.ask {
+  --fill: var(--raised);
+  --fill-hover: #353232;
+
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 21px 0 22px;
+  color: #c9c6c6;
+  font-size: min(var(--body), 4.1vw); /* one line, with room before the icon */
+  font-weight: 400;
+}
+
+.ask svg {
+  width: 21px;
+  color: #fff;
 }
 
 /* ---------- Links ---------- */
 
 .links {
   position: relative;
-  margin: 18px 0 28px;
+  margin: 18px 0 16px;
 }
 
 .link {
   display: flex;
   align-items: center;
   gap: var(--gap);
-  height: 57px;
+  height: 56px;
   border-top: 1px solid var(--line);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+/* The whole row lights up, from one edge of the screen to the other */
+.link:active {
+  background: var(--raised);
+  box-shadow:
+    -24px 0 var(--raised),
+    24px 0 var(--raised);
+  transition-duration: 0s;
 }
 
 .link__icon {
@@ -178,53 +305,9 @@ button {
   letter-spacing: -0.02em;
 }
 
+/* Only on a laptop, when the cursor is on the link */
 .link__note {
-  margin-left: auto;
-  color: var(--note);
-  font-size: var(--small);
-  transition: color 0.15s;
-}
-
-.link:hover .link__note,
-.link:active .link__note {
-  color: #fff;
-}
-
-/* ---------- Button that opens the message sheet ---------- */
-
-.pill {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 56px;
-  margin-top: auto;
-  padding: 0 6px;
-  border: 1.5px solid #565353;
-  border-radius: 28px;
-  background: #211f1f;
-  color: #fff;
-  font-size: var(--body);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.pill:hover {
-  border-color: var(--note);
-}
-
-.pill__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #f5f5f5;
-  color: var(--ink);
-}
-
-.pill__icon svg {
-  width: 20px;
+  display: none;
 }
 
 /* ---------- Message sheet ---------- */
@@ -258,6 +341,15 @@ button {
 
 .sheet[open]::backdrop {
   animation: fade 0.2s;
+}
+
+/* MessageSheet waits for this before it closes the sheet */
+.sheet[data-closing] {
+  animation: sink 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.sheet[data-closing]::backdrop {
+  animation: clear 0.22s forwards;
 }
 
 .sheet__body {
@@ -304,31 +396,46 @@ button {
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: -6px -8px 0 0;
+  margin: -5px -16px 0 0; /* the cross ends where the line below ends */
   border-radius: 50%;
+  background: none;
+  transition: background 0.2s;
+}
+
+.close:hover,
+.close:active {
   background: #dcdada;
 }
 
 .close svg {
-  width: 20px;
+  width: 24px;
 }
 
+.sheet .button {
+  margin-top: 24px;
+}
+
+.sheet form .button {
+  margin-top: 18px;
+}
+
+/* No box: the text sits right on the line, just like on a laptop */
 .field {
   display: block;
   width: 100%;
-  height: 132px;
-  margin-top: 16px;
-  padding: 15px 16px;
-  border: 1.5px solid transparent;
-  border-radius: 16px;
-  outline: none; /* the border below shows focus instead */
-  background: #fff;
+  height: 112px; /* four lines */
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none; /* the line below gets darker instead */
+  background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: var(--body);
-  line-height: 24px;
+  font-size: var(--label);
+  line-height: 28px;
+  letter-spacing: -0.01em;
   resize: none;
-  transition: border-color 0.15s;
 }
 
 /* Grows with a long message where the browser supports it, scrolls elsewhere */
@@ -336,8 +443,8 @@ button {
   .field {
     field-sizing: content;
     height: auto;
-    min-height: 132px;
-    max-height: 204px;
+    min-height: 112px;
+    max-height: 168px;
   }
 }
 
@@ -346,59 +453,53 @@ button {
   opacity: 1;
 }
 
-.field:focus {
-  border-color: var(--ink);
-}
-
-.field[aria-invalid] {
-  border-color: var(--red);
-}
-
 .field:read-only {
   caret-color: transparent;
   color: #6b6868;
 }
 
-/* How long the message is. The small mark is the minimum length. */
-.meter {
-  position: relative;
-  height: 4px;
-  margin-top: 14px;
-  border-radius: 2px;
-  background: #cfcccc;
+.sheet .track {
+  --rest-color: #8a8787;
+  --run-color: var(--ink);
+
+  margin-top: 10px;
 }
 
-.meter::before,
-.meter::after {
+.field:focus + .track {
+  --rest-color: var(--ink);
+}
+
+.sheet [data-status='sending'] .track {
+  --rest-color: #cfcccc;
+}
+
+/* ---------- The line to write on, and the text under it ---------- */
+
+.track {
+  --rest-color: #6b6868; /* brighter than the lines between the links */
+  --run-color: #fff;
+
+  position: relative;
+  height: 2px;
+  background: var(--rest-color);
+  transition: background 0.15s;
+}
+
+.track::before {
   content: '';
   position: absolute;
-}
-
-.meter::before {
   inset: 0 auto 0 0;
-  width: var(--fill);
-  border-radius: 2px;
-  background: var(--ink);
-  transition:
-    width 0.2s,
-    opacity 0.2s 0.2s;
+  width: 0;
+  background: var(--run-color);
 }
 
-/* While the message is on its way, the line runs on */
-[data-status='sending'] .meter::before {
+/* While something is on its way, the line runs on */
+[data-status='sending'] .track::before {
   width: 92%;
   transition: width 2.5s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
-.meter::after {
-  top: -3px;
-  left: var(--min);
-  width: 2px;
-  height: 10px;
-  background: var(--ink);
-}
-
-.meter[data-state='long']::before {
+.track[data-bad] {
   background: var(--red);
 }
 
@@ -407,10 +508,10 @@ button {
   justify-content: space-between;
   gap: 16px;
   min-height: 20px;
-  margin-top: 11px;
+  margin-top: 12px;
   color: var(--grey);
   font-size: var(--small);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 20px;
 }
 
@@ -435,46 +536,9 @@ button {
   color: var(--red);
 }
 
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-form .actions {
-  margin-top: 16px;
-}
-
-.button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 54px;
-  border-radius: 27px;
-  background: var(--ink);
-  color: #fff;
-  font-size: var(--label); /* large and bold, so white on the pink stays easy to read */
-  font-weight: 700;
-  transition: background 0.2s;
-}
-
-.button--ready {
-  background: var(--pink);
-}
-
-.button--outline {
-  border: 2px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-}
-
 /* ---------- Message form on the page (laptop) ---------- */
 
 .composer {
-  --row: clamp(48px, 5.6vh, 58px); /* the button, and one line of text */
   --red: #ff6b6b; /* readable on dark */
 
   padding: clamp(14px, 3vh, 24px) 0 clamp(16px, 3.6vh, 40px);
@@ -561,30 +625,6 @@ form .actions {
   caret-color: transparent;
 }
 
-.composer__button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  height: var(--row);
-  padding: 0 1.25em;
-  border-radius: 29px;
-  background: #2b2929;
-  color: #fff;
-  font-size: var(--body);
-  font-weight: 700;
-  letter-spacing: normal;
-  transition: background 0.2s;
-}
-
-.composer__send {
-  width: 5.5em; /* fits "Sending", so the button never changes size */
-  padding: 0;
-}
-
-.composer[data-ready] .composer__send {
-  background: var(--pink);
-}
-
 .composer__done {
   outline: none;
 }
@@ -594,44 +634,20 @@ form .actions {
   animation: turn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* The line to write on. It fills up as the message gets longer. */
-.composer .meter {
-  height: 2px;
-  margin: 0;
-  border-radius: 0;
-  background: #6b6868; /* brighter than the lines between the links: this one is to write on */
-  transition: background 0.15s;
+.composer:not([data-status='sending']):hover .track {
+  --rest-color: var(--note);
 }
 
-.composer:hover .meter,
-.composer:focus-within .meter {
-  background: var(--note);
-}
-
-.composer .meter::before {
-  border-radius: 0;
-  background: #fff;
-}
-
-.composer .meter::after {
-  content: none;
-}
-
-.composer .meter[data-bad],
-.composer .meter[data-bad]::before {
-  background: var(--red);
+.composer:not([data-status='sending']):has(:is(input, textarea):focus) .track {
+  --rest-color: #f5f5f5;
 }
 
 .composer[data-status='sending'] .composer__row {
   color: var(--note);
 }
 
-.composer[data-status='sending'] .composer__send {
-  cursor: default;
-}
-
 /* The message has arrived: the line reaches the end and fades */
-.composer[data-status='sent'] .meter::before {
+.composer[data-status='sent'] .track::before {
   width: 100%;
   opacity: 0;
   transition:
@@ -670,14 +686,16 @@ form .actions {
 
 /* ---------- Short phone screens, or a browser inside another app ---------- */
 
-@media (max-width: 559px) and (max-height: 740px) {
+@media (max-width: 559px) and (max-height: 800px) {
   :root {
     --name: clamp(46px, 13.4vw, 52px);
   }
 
   .page {
-    --rest: 333px;
+    --rest: calc(313px + env(safe-area-inset-bottom));
     --overlap: 136px;
+    --least: 272px;
+    --crop: 22%;
 
     padding-bottom: calc(18px + env(safe-area-inset-bottom));
   }
@@ -687,15 +705,12 @@ form .actions {
   }
 
   .links {
-    margin: 14px 0 20px;
+    margin: 14px 0;
   }
 
-  .link {
-    height: 52px;
-  }
-
-  .pill {
-    height: 54px;
+  .link,
+  .ask {
+    height: 50px;
   }
 }
 
@@ -749,6 +764,12 @@ form .actions {
     padding-top: clamp(24px, 5vh, 48px);
   }
 
+  @media (max-height: 640px) {
+    .intro {
+      padding-top: 20px;
+    }
+  }
+
   .intro h1 {
     line-height: 0.9;
     letter-spacing: -0.06em;
@@ -756,11 +777,23 @@ form .actions {
 
   .intro p {
     margin-top: calc(var(--name) * 0.26 + 4px); /* clear of the tail of the "g" */
-    text-wrap: balance;
+    font-size: var(--body);
   }
 
-  .intro p br {
-    display: none;
+  .button {
+    width: auto;
+    height: var(--row);
+    padding: 0 1.25em;
+    font-size: var(--body);
+  }
+
+  .composer .composer__send {
+    width: 5.5em; /* fits "Sending", so the button never changes size */
+    padding: 0;
+  }
+
+  .sheet .button {
+    width: 100%;
   }
 
   .links {
@@ -783,6 +816,38 @@ form .actions {
   .link {
     height: 100%;
   }
+
+  .link:active {
+    background: none;
+    box-shadow: none;
+  }
+
+  .link > * {
+    transition: opacity 0.2s;
+  }
+
+  .link__note {
+    display: block;
+    margin-left: auto;
+    color: #c9c6c6;
+    font-size: var(--small);
+    opacity: 0;
+  }
+
+  .link:focus-visible .link__note {
+    opacity: 1;
+  }
+
+  /* The link under the cursor stands out, and shows where it leads */
+  @media (hover: hover) {
+    .links:has(.link:hover) .link:not(:hover) > :not(.link__note) {
+      opacity: 0.4;
+    }
+
+    .link:hover .link__note {
+      opacity: 1;
+    }
+  }
 }
 
 /* ---------- Motion ---------- */
@@ -793,8 +858,20 @@ form .actions {
   }
 }
 
+@keyframes sink {
+  to {
+    transform: translateY(100%);
+  }
+}
+
 @keyframes fade {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes clear {
+  to {
     opacity: 0;
   }
 }

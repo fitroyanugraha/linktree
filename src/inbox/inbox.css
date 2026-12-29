@@ -18,6 +18,7 @@
 }
 
 .text-button:hover,
+.text-button:active,
 .text-button--main {
   color: #fff;
 }
@@ -26,6 +27,7 @@
 
 .gate {
   --rest: 156px;
+  --crop: 22%;
 }
 
 .gate .photo {
@@ -86,7 +88,8 @@
   color: var(--note);
 }
 
-.login__eye:hover {
+.login__eye:hover,
+.login__eye:active {
   color: #fff;
 }
 
@@ -94,29 +97,14 @@
   width: var(--icon);
 }
 
-.login .meter,
+.login .track,
 .login .hint,
 .login__button {
   grid-column: 1 / -1;
 }
 
-.login .meter::before {
-  --fill: 0%;
-}
-
 .login__button {
-  height: 54px;
   margin-top: 22px;
-  border-radius: 29px;
-  background: #2b2929;
-  color: #fff;
-  font-size: var(--label);
-  font-weight: 700;
-  transition: background 0.2s;
-}
-
-.login[data-ready] .login__button {
-  background: var(--pink);
 }
 
 .login[data-status='sending'] .login__field {
@@ -245,7 +233,8 @@
   background: none;
 }
 
-.message__delete:hover {
+.message__delete:hover,
+.message__delete:active {
   color: #fff;
 }
 
@@ -288,12 +277,11 @@
     grid-row: 1;
     grid-column: 4;
     width: 5.5em; /* same as the Send button */
-    height: var(--row);
     margin: 0;
-    font-size: var(--body);
+    padding: 0;
   }
 
-  .composer.login .meter {
+  .composer.login .track {
     margin-top: 12px;
   }
 

@@ -11,8 +11,8 @@ const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
 const count = (amount, word) => `${amount} ${word}${amount === 1 ? '' : 's'}`;
 
 const PROBLEMS = {
-  failed: "It didn't send, but your message is still here.",
-  offline: "You're offline. Your message is still here, so try again when you're connected.",
+  failed: 'Not sent. Your message is still here.',
+  offline: "You're offline. Your message is still here.",
   busy: 'Too many messages right now. Try again in a few minutes.',
 };
 
@@ -97,15 +97,6 @@ export default function useMessageForm() {
     startOver: () => {
       setPressed(false);
       if (result === 'sent') setResult('idle');
-    },
-
-    // How long the message is, for the line under it (--fill and --min in style.css)
-    meter: {
-      'data-state': error === 'long' ? 'long' : error ? 'short' : 'ready',
-      style: {
-        '--fill': `${Math.min(100, (length / MAX_LENGTH) * 100)}%`,
-        '--min': `${(MIN_LENGTH / MAX_LENGTH) * 100}%`,
-      },
     },
 
     // Props for the <textarea>

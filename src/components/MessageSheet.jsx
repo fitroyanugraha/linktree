@@ -13,34 +13,40 @@ function MessageSheet({ form, onToggle }) {
   useKeyboardInset(sheetRef);
 
   const open = () => {
+    form.startOver(); // not on closing, so "Sent" stays on the sheet while it goes down
     onToggle(true);
     sheetRef.current.showModal();
     // On a phone, let people see the whole sheet before the keyboard covers half of it
     if (window.matchMedia('(pointer: fine)').matches) field.ref.current?.focus();
   };
 
-  const close = () => sheetRef.current.close();
-
-  // Runs however the sheet was closed: button, Escape or a tap outside
-  const reset = () => {
-    onToggle(false);
-    form.startOver();
+  // The sheet goes down first. With reduced motion there is nothing to wait for.
+  const close = async () => {
+    const sheet = sheetRef.current;
+    sheet.dataset.closing = '';
+    await Promise.allSettled(sheet.getAnimations().map((animation) => animation.finished));
+    sheet.close();
   };
 
   return (
     <>
-      <button type="button" className="pill" aria-haspopup="dialog" onClick={open}>
-        <span className="pill__icon">
-          <Bubble />
-        </span>
-        Send anonymous message
+      <button type="button" className="button ask" aria-haspopup="dialog" onClick={open}>
+        Send me an anonymous message
+        <Bubble />
       </button>
 
       <dialog
         ref={sheetRef}
         className="sheet"
         aria-labelledby="sheet-title"
-        onClose={reset}
+        onCancel={(event) => {
+          event.preventDefault(); // Escape, or the back button on Android
+          close();
+        }}
+        onClose={() => {
+          delete sheetRef.current.dataset.closing;
+          onToggle(false);
+        }}
         onPointerDown={(event) => {
           pressStartedOutside.current = event.target === event.currentTarget;
         }}
@@ -58,16 +64,9 @@ function MessageSheet({ form, onToggle }) {
                 {status === 'sent' ? 'Thanks for writing.' : 'for today.'}
               </h2>
               <p className="sheet__text">{hint.text}</p>
-              <div className="actions">
-                <button type="button" className="button" onClick={close} autoFocus>
-                  Back to links
-                </button>
-                {form.canWriteAnother && (
-                  <button type="button" className="button button--outline" onClick={form.startOver}>
-                    Write another
-                  </button>
-                )}
-              </div>
+              <button type="button" className="button button--ink" onClick={close} autoFocus>
+                Back to links
+              </button>
             </>
           ) : (
             <form data-status={status} onSubmit={form.submit} noValidate>
@@ -94,7 +93,7 @@ function MessageSheet({ form, onToggle }) {
                 aria-describedby="message-hint"
               />
 
-              <div className="meter" {...form.meter} />
+              <div className="track" data-bad={hint.bad ? '' : undefined} />
               <div className="hint">
                 <p
                   id="message-hint"
@@ -105,22 +104,20 @@ function MessageSheet({ form, onToggle }) {
                   {hint.bad && <Alert />}
                   {hint.text}
                 </p>
-                {!isSending && (
+                {length > 0 && !isSending && (
                   <span data-bad={error === 'long' ? '' : undefined}>
                     {length}/{MAX_LENGTH}
                   </span>
                 )}
               </div>
 
-              <div className="actions">
-                <button
-                  type="submit"
-                  className={form.isReady ? 'button button--ready' : 'button'}
-                  aria-disabled={isSending ? 'true' : undefined}
-                >
-                  {form.sendLabel}
-                </button>
-              </div>
+              <button
+                type="submit"
+                className={form.isReady ? 'button button--ready' : 'button button--ink'}
+                aria-disabled={isSending ? 'true' : undefined}
+              >
+                {form.sendLabel}
+              </button>
             </form>
           )}
         </div>

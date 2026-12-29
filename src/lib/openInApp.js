@@ -2,7 +2,8 @@
 // The exception is the browser inside iOS apps (a link tapped in a TikTok or Instagram bio):
 // it often keeps https links to itself, so there we try the app first and fall back to the web.
 const IOS = /iPhone|iPad|iPod/;
-const IN_APP = /Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i;
+const TIKTOK = /musical_ly|trill_|BytedanceWebview|TikTok/i;
+const IN_APP = new RegExp(`Instagram|FBAN|FBAV|${TIKTOK.source}`, 'i');
 const FALLBACK_DELAY = 900;
 
 export function openInApp(event, { href, appUrl }) {
@@ -21,3 +22,6 @@ export function openInApp(event, { href, appUrl }) {
   );
   window.location.assign(appUrl);
 }
+
+// The browser inside TikTok refuses links that open an email app
+export const isInsideTikTok = () => TIKTOK.test(navigator.userAgent);
