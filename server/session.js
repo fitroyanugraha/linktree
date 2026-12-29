@@ -33,7 +33,7 @@ function cookies(request, key, seconds) {
   return [
     `${keyCookie(request)}=${key}; Path=/; HttpOnly; ${rest}`,
     // Tells the page that this browser is logged in. It has no value to anyone else.
-    `inbox_open=${key ? 1 : ''}; Path=/message; ${rest}`,
+    `inbox_open=${key ? 1 : ''}; Path=/messages; ${rest}`,
   ];
 }
 

@@ -53,8 +53,8 @@ export default defineConfig(({ command, mode, isPreview }) => {
     build: {
       // Keep every asset a real file: the security rules in vercel.json block data: URLs
       assetsInlineLimit: 0,
-      // Two pages: the links at / and the inbox at /message
-      rollupOptions: { input: ['index.html', 'message.html'] },
+      // Two pages: the links at / and the inbox at /messages
+      rollupOptions: { input: ['index.html', 'messages.html'] },
     },
   }
 })

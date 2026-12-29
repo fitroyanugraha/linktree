@@ -3,7 +3,7 @@ import LoginForm from './LoginForm';
 import MessageList from './MessageList';
 import useInbox from './useInbox';
 
-// The page at /message: the password first, then the messages
+// The page at /messages: the password first, then the messages
 function InboxPage() {
   const inbox = useInbox();
   if (inbox.view !== 'login') return <MessageList inbox={inbox} />;

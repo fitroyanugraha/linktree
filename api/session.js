@@ -1,4 +1,4 @@
-// Vercel Function: logs in to and out of /message
+// Vercel Function: logs in to and out of /messages
 import { openDatabase } from '../server/database.js';
 import { isSameSite, readJson, reply } from '../server/http.js';
 import { hasPassword, logIn, logOut, noCookies } from '../server/session.js';

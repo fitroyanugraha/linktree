@@ -3,6 +3,13 @@
   "regions": [
     "sin1"
   ],
+  "redirects": [
+    {
+      "source": "/message",
+      "destination": "/messages",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -34,7 +41,7 @@
       ]
     },
     {
-      "source": "/message",
+      "source": "/messages",
       "headers": [
         {
           "key": "X-Robots-Tag",

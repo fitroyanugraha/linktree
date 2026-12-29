@@ -8,7 +8,7 @@ Live at https://piter-linktree.vercel.app
 
 - **Links** to Instagram, TikTok, LinkedIn and the portfolio. Plain `https` links, so on a phone they open the app when it is installed. Inside other iOS apps (a link in a TikTok or Instagram bio), the page tries the app first and falls back to the website.
 - **Anonymous messages** from 20 to 115 characters, two per visitor per day.
-- **Inbox** at [/message](https://piter-linktree.vercel.app/message), behind a password: newest first, new messages stand out, and a deleted message can be brought back.
+- **Inbox** at [/messages](https://piter-linktree.vercel.app/messages), behind a password: newest first, new messages stand out, and a deleted message can be brought back.
 - **Inline validation** instead of popups: empty, too short, too long, sending, sent, not sent, offline and daily limit each have their own state.
 - **One-screen layout** on phones, two columns on laptops and on phones held sideways. On a phone the message form opens in a sheet, on a laptop it is a line on the page, right under the links.
 - **Accessible**: works with a keyboard and a screen reader, respects reduced motion, and can be zoomed.
@@ -45,7 +45,7 @@ linktree/
 │   │   └── Icons.jsx         # Inline SVG icons
 │   ├── data/
 │   │   └── navLinks.js       # The links: edit this file to change them
-│   ├── inbox/                # The page at /message
+│   ├── inbox/                # The page at /messages
 │   │   ├── InboxPage.jsx     # The password first, then the messages
 │   │   ├── LoginForm.jsx
 │   │   ├── MessageList.jsx
@@ -67,7 +67,7 @@ linktree/
 │   ├── main.jsx
 │   └── style.css
 ├── index.html                # The links: meta tags, link preview and structured data
-├── message.html              # The inbox
+├── messages.html             # The inbox
 ├── vercel.json               # Region, clean URLs, security and cache headers
 └── vite.config.js            # Builds both pages, and runs the api folder locally
 ```
@@ -94,7 +94,7 @@ npm run dev
 | Name                         | Secret | What it is                                                     |
 | ---------------------------- | ------ | -------------------------------------------------------------- |
 | `DATABASE_URL`               | Yes    | Connection string of the Neon database. Vercel fills this in.  |
-| `INBOX_PASSWORD`             | Yes    | The password for `/message`, at least 12 characters            |
+| `INBOX_PASSWORD`             | Yes    | The password for `/messages`, at least 12 characters           |
 | `VITE_MAX_MESSAGES_PER_DAY`  | No     | Messages per visitor per day, 2 when left empty                |
 
 ⚠️ **Never put a secret in a variable that starts with `VITE_`.** Vite copies those values into the public JavaScript, where anyone can read them.
@@ -112,9 +112,10 @@ The messages are in a Postgres database at [Neon](https://neon.com). The tables 
 
 ### Reading
 
-- `/message` asks for the password in `INBOX_PASSWORD`. A browser stays logged in for 30 days.
+- `/messages` asks for the password in `INBOX_PASSWORD`. A browser stays logged in for 30 days.
 - After 5 wrong passwords, that connection has to wait 15 minutes.
 - The browser gets a random key in a cookie that scripts can't read. The database only has a fingerprint of it, made with the password. **Changing `INBOX_PASSWORD` logs out every browser at once.**
+- To change the password, edit `INBOX_PASSWORD` in Vercel under **Environment Variables**, then redeploy the latest deployment.
 - A message counts as read after it has been on the screen for a second.
 - A deleted message can be brought back with Undo. The first time the inbox is opened a day later, it is erased from the database for good.
 - Search engines are asked to leave the page out, and nothing on the site links to it.

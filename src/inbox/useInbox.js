@@ -4,7 +4,7 @@ import { changeMessages, isLoggedIn, loadMessages, logOut } from './inboxApi';
 const STALE = 60_000; // after this long, coming back to the page loads the messages again
 const TOGETHER = 400; // messages read within this time are reported to the server in one go
 
-// Everything /message knows and does. The components only decide what it looks like.
+// Everything /messages knows and does. The components only decide what it looks like.
 export default function useInbox() {
   const [view, setView] = useState(() => (isLoggedIn() ? 'loading' : 'login')); // or 'list', 'failed'
   const [messages, setMessages] = useState([]);

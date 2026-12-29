@@ -1,4 +1,4 @@
-// Vercel Function: the messages on /message. Only answers a browser that is logged in.
+// Vercel Function: the messages on /messages. Only answers a browser that is logged in.
 import { isSameSite, readJson, reply } from '../server/http.js';
 import { noCookies, openForOwner } from '../server/session.js';
 
